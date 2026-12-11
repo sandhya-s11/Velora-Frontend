@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { ConfirmationDialog, Modal } from "@/components/ui/Modal";
 import { HamperCanvas } from "@/components/designer/HamperCanvas";
-import { getProductImageUrl } from "@/services/catalogueImages";
+import { ProductArtwork } from "@/components/ui/ProductArtwork";
 import { useCatalogue } from "@/hooks/useCatalogue";
 import {
   useDesignerState,
@@ -42,7 +42,6 @@ function ProductLibrary({
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
   const [materialFilter, setMaterialFilter] = useState("");
-  const [imageErrors, setImageErrors] = useState<Set<string>>(new Set());
 
   const categories = [...new Set(products.map((p) => p.category))].sort();
   const materials = [
@@ -126,8 +125,6 @@ function ProductLibrary({
       {status === "ready" && (
         <ul className="designer-library__list" role="list">
           {filtered.map((product) => {
-            const imageUrl = getProductImageUrl(product);
-            const hasError = imageErrors.has(product.product_id);
             const added = inHamper.has(product.product_id);
             return (
               <li
@@ -138,20 +135,7 @@ function ProductLibrary({
                 aria-label={`${product.product_name}${added ? " — already in hamper" : ""}`}
               >
                 <div className="designer-library__item-image">
-                  {imageUrl && !hasError ? (
-                    <img
-                      src={imageUrl}
-                      alt=""
-                      loading="lazy"
-                      onError={() =>
-                        setImageErrors((prev) => new Set(prev).add(product.product_id))
-                      }
-                    />
-                  ) : (
-                    <span className="designer-library__item-initials">
-                      {product.product_name.slice(0, 2).toUpperCase()}
-                    </span>
-                  )}
+                  <ProductArtwork product={product} alt="" compactFallback />
                 </div>
                 <div className="designer-library__item-info">
                   <p className="designer-library__item-name">{product.product_name}</p>

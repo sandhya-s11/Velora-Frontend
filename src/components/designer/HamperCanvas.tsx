@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { getProductImageUrls } from "@/services/catalogueImages";
+import { ProductImageFallback } from "@/components/ui/ProductArtwork";
 import {
   getDesignerCanvasAspectRatio,
   getDesignerProductBounds,
@@ -194,7 +195,7 @@ export function HamperCanvas({ products, onMove, onRemove, onDrop, personalisati
         // Decide which URL to use
         const useCutout = cutout && !hasCutoutError;
         const useOriginal = original && !hasImageError;
-        const showFallback = hasImageError || (!cutout && !original);
+        const showFallback = !useCutout && !useOriginal;
 
         return (
           <div
@@ -226,9 +227,7 @@ export function HamperCanvas({ products, onMove, onRemove, onDrop, personalisati
               />
             )}
             {showFallback && (
-              <div className="hamper-product__fallback">
-                <span>{product.product_name.slice(0, 2).toUpperCase()}</span>
-              </div>
+              <ProductImageFallback productName={product.product_name} className="hamper-product__fallback" compact />
             )}
             {!readOnly && (
               <button

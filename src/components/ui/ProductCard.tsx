@@ -1,8 +1,7 @@
-import { useState } from "react";
 import { Button } from "./Button";
 import type { Product } from "@/types";
-import { getProductImageUrl } from "@/services/catalogueImages";
 import { Card } from "./Card";
+import { ProductArtwork } from "./ProductArtwork";
 
 type CardProduct = Pick<
   Product,
@@ -16,25 +15,10 @@ export function ProductCard<T extends CardProduct>({
   product: T;
   onSelect?: (product: T) => void;
 }) {
-  const imageUrl = getProductImageUrl(product);
-  const [imageUnavailable, setImageUnavailable] = useState(false);
-
   return (
     <Card className="product-card">
       <div className="product-card__image">
-        {imageUrl && !imageUnavailable ? (
-          <img
-            src={imageUrl}
-            alt={product.product_name}
-            loading="lazy"
-            decoding="async"
-            onError={() => setImageUnavailable(true)}
-          />
-        ) : (
-          <span role="img" aria-label={`Image unavailable for ${product.product_name}`}>
-            Image unavailable
-          </span>
-        )}
+        <ProductArtwork product={product} />
       </div>
       <div className="product-card__content">
         <p className="eyebrow">{product.category}</p>

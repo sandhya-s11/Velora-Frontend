@@ -13,7 +13,10 @@ export default defineConfig({
     port: 5173,
     proxy: {
       "/api": "http://localhost:4000",
-      "/images": "http://127.0.0.1:8000",
+      "/images": {
+        target: "http://127.0.0.1:8000",
+        bypass: (req) => req.url?.startsWith("/images/cutouts/") ? req.url : undefined,
+      },
     },
   },
 });

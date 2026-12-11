@@ -4,7 +4,7 @@ import axios from "axios";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { getProductImageUrl } from "@/services/catalogueImages";
+import { ProductArtwork } from "@/components/ui/ProductArtwork";
 import { designerStateStorageKey } from "@/hooks/useDesignerState";
 import { currentHamperIdKey, currentHamperNameKey } from "@/services/personalisation";
 import {
@@ -101,15 +101,10 @@ function HamperOptionCard({
 
       <ul className="hamper-option__products">
         {option.selected_products.map((product) => {
-          const imageUrl = getProductImageUrl(product);
           return (
             <li key={product.product_id}>
               <div className="hamper-option__product-image">
-                {imageUrl ? (
-                  <img src={imageUrl} alt="" loading="lazy" decoding="async" />
-                ) : (
-                  <span aria-label={`Image unavailable for ${product.product_name}`}>No image</span>
-                )}
+                <ProductArtwork product={product} alt="" compactFallback />
               </div>
               <div className="hamper-option__product-copy">
                 <strong>{product.product_name}</strong>

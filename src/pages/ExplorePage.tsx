@@ -6,27 +6,14 @@ import { Modal } from "@/components/ui/Modal";
 import { CatalogueGrid } from "@/components/public/CatalogueGrid";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useCatalogue } from "@/hooks/useCatalogue";
-import { getProductImageUrl } from "@/services/catalogueImages";
+import { ProductArtwork } from "@/components/ui/ProductArtwork";
 import type { Product } from "@/types";
 
 function ProductDetails({ product }: { product: Product }) {
-  const [imageUnavailable, setImageUnavailable] = useState(false);
-  const imageUrl = getProductImageUrl(product);
-
   return (
     <div className="product-detail">
       <div className="product-detail__visual">
-        {imageUrl && !imageUnavailable ? (
-          <img
-            src={imageUrl}
-            alt={product.product_name}
-            onError={() => setImageUnavailable(true)}
-          />
-        ) : (
-          <span role="img" aria-label={`Image unavailable for ${product.product_name}`}>
-            Image unavailable
-          </span>
-        )}
+        <ProductArtwork product={product} loading="eager" />
       </div>
       <div className="product-detail__content">
         <p className="eyebrow">{product.category}</p>

@@ -12,7 +12,7 @@ import {
   type DesignerProduct,
 } from "@/hooks/useDesignerState";
 import { catalogueApi, hamperApi } from "@/services/api";
-import { getProductImageUrl } from "@/services/catalogueImages";
+import { ProductArtwork, ProductImageFallback } from "@/components/ui/ProductArtwork";
 import {
   createRecommendationFlow,
   writeRecommendationFlow,
@@ -176,7 +176,6 @@ export function SavedHampersPage() {
             const firstProduct = catalogue.find(
               (product) => product.product_id === hamper.selected_products?.[0]
             );
-            const imageUrl = firstProduct ? getProductImageUrl(firstProduct) : null;
             const personalised = Boolean(
               hamper.personalisation?.company_name ||
               hamper.personalisation?.company_logo_uploaded ||
@@ -189,7 +188,9 @@ export function SavedHampersPage() {
             return (
               <article className="saved-hamper-card" key={hamper.id}>
                 <div className="saved-hamper-card__preview">
-                  {imageUrl ? <img src={imageUrl} alt="" /> : <span aria-hidden="true">V</span>}
+                  {firstProduct
+                    ? <ProductArtwork product={firstProduct} alt="" />
+                    : <ProductImageFallback productName={hamper.name || "Saved hamper"} />}
                   {hamper.personalisation?.ribbon_enabled && (
                     <i className={`saved-hamper-card__ribbon saved-hamper-card__ribbon--${hamper.personalisation.ribbon_colour}`} />
                   )}

@@ -7,7 +7,7 @@ import { fromCatalogueProduct, useDesignerState } from "@/hooks/useDesignerState
 import { useCatalogue } from "@/hooks/useCatalogue";
 import { useToast } from "@/contexts/ToastContext";
 import { hamperApi } from "@/services/api";
-import { getProductImageUrl } from "@/services/catalogueImages";
+import { ProductArtwork } from "@/components/ui/ProductArtwork";
 import { createHamperPayload } from "@/services/hamperPayload";
 import {
   currentHamperIdKey,
@@ -304,13 +304,10 @@ export function PersonalisationPage() {
               <ul className="designer-library__list">
                 {filteredProducts.map((product) => {
                   const added = inHamper.has(product.product_id);
-                  const imageUrl = getProductImageUrl(product);
                   return (
                     <li className={`designer-library__item${added ? " designer-library__item--added" : ""}`} key={product.product_id}>
                       <div className="designer-library__item-image">
-                        {imageUrl ? <img src={imageUrl} alt="" loading="lazy" /> : (
-                          <span className="designer-library__item-initials">{product.product_name.slice(0, 2).toUpperCase()}</span>
-                        )}
+                        <ProductArtwork product={product} alt="" compactFallback />
                       </div>
                       <div className="designer-library__item-info">
                         <p className="designer-library__item-name">{product.product_name}</p>

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Container } from "@/components/ui/Container";
 import { CatalogueGrid } from "@/components/public/CatalogueGrid";
 import { useCatalogue } from "@/hooks/useCatalogue";
-import { getProductImageUrls } from "@/services/catalogueImages";
+import { ProductArtwork } from "@/components/ui/ProductArtwork";
 
 const journeySteps = [
   ["01", "Share your brief", "Tell Velora about the occasion, recipients and budget."],
@@ -106,14 +106,12 @@ export function HomePage() {
                 alt="An open burgundy Velora gift hamper, ready to be filled with thoughtful gifts"
               />
               {hamperProducts.map((product, index) => {
-                const image = getProductImageUrls(product);
                 return (
-                  <img
+                  <ProductArtwork
                     key={product.product_id}
+                    product={product}
                     className={`home-gift-guide__product home-gift-guide__product--${index + 1}`}
-                    src={image.cutout ?? image.original ?? undefined}
-                    alt={product.product_name}
-                    title={product.product_name}
+                    loading="eager"
                   />
                 );
               })}
