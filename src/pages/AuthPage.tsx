@@ -305,6 +305,20 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
             <span>or</span>
           </div>
 
+          {!isRegister && (
+            <section className="auth-premium__admin-credentials" aria-label="Prototype admin login credentials">
+              <p className="auth-premium__admin-credentials-title">Prototype admin login</p>
+              <div>
+                <span>Email</span>
+                <code>velora.admin.2026@velora.test</code>
+              </div>
+              <div>
+                <span>Password</span>
+                <code>ieRGtMflCg7ukf8dvxTTXHhalt903Z4X</code>
+              </div>
+            </section>
+          )}
+
           {/* Social Login (Optional) */}
           <div className="auth-premium__social">
             <button type="button" className="auth-premium__social-btn" title="Sign in with Google">

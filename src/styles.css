@@ -4728,6 +4728,44 @@ p {
   padding: 0 0.8rem;
 }
 
+.auth-premium__admin-credentials {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgb(113 59 69 / 24%);
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, #fffdfa, #f3ebe2);
+}
+
+.auth-premium__admin-credentials-title {
+  margin: 0;
+  color: var(--color-burgundy);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.auth-premium__admin-credentials > div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.auth-premium__admin-credentials > div > span {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.auth-premium__admin-credentials code {
+  overflow-wrap: anywhere;
+  color: var(--color-charcoal);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+}
+
 /* Social Login */
 .auth-premium__social {
   display: flex;
